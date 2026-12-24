@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { timeToString } from "./utils";
 import Duration from "./Duration";
+import Tabs from "./Tabs";
 
 // const defaultTime = 1500000; //in ms
 
@@ -8,9 +9,9 @@ export default function Timer() {
   const [defaultTime, setDefaultTime] = useState(1500000) //in ms
   const [timer, setTimer] = useState(timeToString(defaultTime));
   const [isPaused, setIsPaused] = useState(false);
-  // const [pausedBefore, setPausedBefore] = useState(false)
   const [isStarted, setIsStarted] = useState(false);
-  // const [pausedAt, setPausedAt] = useState(null)
+  const [working, setWorking] = useState(true); // set working stauts or on a break
+  
   const intervalRef = useRef(null);
   const startTime = useRef(null);
   const elapsedRef = useRef(null);
@@ -90,7 +91,7 @@ export default function Timer() {
     console.log("stopped");
     setTimer(timeToString(defaultTime));
     setIsStarted(false);
-    setIsPaused(true);
+    setIsPaused(false);
     startTime.current = null;
     elapsedRef.current = null;
     // setPausedBefore(false)
@@ -98,7 +99,10 @@ export default function Timer() {
 
   return (
     <div className="flex flex-col">
-      <Duration setTimer={setTimer} setDefaultTime={setDefaultTime} isStarted={isStarted} />
+      
+      <Tabs working={working} setWorking={setWorking} setTimer={setTimer} setDefaultTime={setDefaultTime} isStarted={isStarted} />
+      {/* <Duration working={working} setWorking={setWorking} setTimer={setTimer} setDefaultTime={setDefaultTime} isStarted={isStarted} />*/}
+
       <main className="flex flex-col justify-center items-center bg-amber-100 min-h-2/3 min-w-80 p-5 mb-5 rounded-md">
         <h1 className="text-5xl mb-5">{timer}</h1>
         <div className="flex flex-row w-full justify-between">
@@ -110,8 +114,9 @@ export default function Timer() {
             Start
           </button>
           <button
-            className="border border-black cursor:pointer rounded-md w-20 py-1 hover:bg-amber-100  bg-amber-200"
+            className="border border-black cursor:pointer rounded-md w-20 py-1 hover:bg-amber-100 disabled:bg-amber-100 disabled:text-gray-500  bg-amber-200"
             onClick={handlePauseResume}
+            disabled={!isStarted}
           >
             {isPaused ? "Resume" : "Pause"}
           </button>

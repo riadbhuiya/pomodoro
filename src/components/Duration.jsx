@@ -1,8 +1,17 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { timeToString } from "./utils";
 
-export default function Duration({ setTimer, setDefaultTime, isStarted }) {
-  const [duration, setDuration] = useState(0);
+export default function Duration({
+  working,
+  setTimer,
+  setDefaultTime,
+  isStarted,
+}) {
+  const [duration, setDuration] = useState(working ? 25 : 5);
+
+  // useEffect(() => {
+  //   setDefaultTime((working ? 25 : 5) * 60 * 1000);
+  // }, [working]);
 
   const handleChange = (evt) => {
     setDuration(parseInt(evt.target.value));
@@ -22,7 +31,7 @@ export default function Duration({ setTimer, setDefaultTime, isStarted }) {
       <input
         className="no-spinner border border-black rounded-md mr-auto text-center w-2/3 py-1 focus:outline-0 focus:bg-amber-200 hover:bg-amber-200"
         min="5"
-        max="25"
+        max={working ? 50 : 10}
         type="number"
         placeholder="set duration here"
         value={duration}
